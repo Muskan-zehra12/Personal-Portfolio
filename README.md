@@ -1,98 +1,114 @@
-# Personal Portfolio
+# Muskan Zehra Portfolio
 
-A modern, responsive portfolio website built with [Next.js](https://nextjs.org) and [React](https://react.dev), featuring TypeScript, Tailwind CSS, and ESLint for a robust development experience.
+Premium recruiter-focused portfolio for Muskan Zehra, an AI Engineer and Software Developer based in Karachi, Pakistan.
 
-## 🚀 Features
+## Tech Stack
 
-- **Next.js 16** - Latest React framework with App Router
-- **React 19** - Modern React with latest features
-- **TypeScript** - Type-safe development
-- **Tailwind CSS 4** - Utility-first CSS framework
-- **ESLint** - Code quality and consistency
-- **Responsive Design** - Mobile-first approach
-- **Fast Development** - Hot module reloading with `npm run dev`
+- Next.js App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- Three.js with React Three Fiber and Drei
+- Lucide React
+- ESLint
 
-## 📋 Prerequisites
+## Getting Started
 
-- Node.js 18+ 
-- npm or yarn package manager
-
-## 🛠️ Installation
-
-Clone the repository:
-```bash
-git clone https://github.com/Muskan-zehra12/Personal-Portfolio.git
-cd Personal-Portfolio
-```
-
-Install dependencies:
 ```bash
 npm install
-```
-
-## 🚀 Getting Started
-
-Run the development server:
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the portfolio.
+Open `http://localhost:3000`.
 
-## 📦 Available Scripts
+## Scripts
 
-- `npm run dev` - Start development server
-- `npm run build` - Create production build
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint for code quality
-
-## 🎨 Customization
-
-- Edit pages in the `app/` directory to customize content
-- Modify styles in `globals.css` or component-level styles
-- Update Tailwind configuration in `tailwind.config.ts`
-
-## 📁 Project Structure
-
-```
-portfolio/
-├── app/                    # Next.js App Router
-│   ├── layout.tsx         # Root layout component
-│   ├── page.tsx           # Home page
-│   ├── globals.css        # Global styles
-│   └── portfolio/         # Portfolio section
-├── public/                # Static assets
-├── package.json           # Dependencies
-├── tsconfig.json          # TypeScript config
-├── next.config.ts         # Next.js config
-├── tailwind.config.ts     # Tailwind CSS config
-└── eslint.config.mjs      # ESLint config
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run start
 ```
 
-## 🔗 Learn More
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs)
-- [React Documentation](https://react.dev)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+Copy `.env.example` to `.env.local` for local development.
 
-## 🚀 Deployment
+```bash
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+GITHUB_TOKEN=
+NEXT_PUBLIC_SITE_URL=
+```
 
-Deploy on [Vercel](https://vercel.com) (recommended):
+- `RESEND_API_KEY`: optional. Enables the contact form to send email through Resend.
+- `CONTACT_TO_EMAIL`: optional. Destination inbox for contact messages.
+- `GITHUB_TOKEN`: optional. Increases GitHub API limits for repository metadata fetching. Never expose it to the client.
+- `NEXT_PUBLIC_SITE_URL`: production URL used for metadata, sitemap, robots, and schema.
 
-1. Push your code to GitHub
-2. Connect your repository on Vercel
-3. Vercel will automatically deploy on every push
+The app still builds when email variables are missing. The contact API returns a graceful fallback message instead of crashing.
 
-## 📝 License
+## Content Editing
 
-This project is open source and available under the MIT License.
+Personal and project content is centralized:
 
-## 👤 Author
+- `data/portfolio.ts`: owner profile, navigation, stats, skills, experience, education, certifications, resume status.
+- `data/projects.ts`: project cards and case-study content.
+- `types/portfolio.ts`: strict content types.
 
-Created with ❤️ by Muskan Zehra
+Do not add unverified company names, dates, metrics, clients, awards, testimonials, or certifications. Confirm details first, then update the data files.
 
----
+## Resume
 
-**Happy coding!** 🎉
+No verified resume PDF is currently included. To enable the download button:
+
+1. Add a real resume at `public/resume.pdf`.
+2. Set `resume.available` to `true` in `data/portfolio.ts`.
+
+## Contact Form
+
+The form posts to `app/api/contact/route.ts`.
+
+It includes:
+
+- Server-side validation
+- Character limits
+- Honeypot spam field
+- Loading, success, and error states
+- Graceful fallback when Resend is not configured
+
+## GitHub Metadata
+
+`lib/github.ts` fetches public repository metadata server-side and uses local typed data as fallback. API failures do not break the site.
+
+## Deployment on Vercel
+
+1. Push the repository to GitHub.
+2. Import the repository in Vercel.
+3. Set the framework preset to Next.js.
+4. Add environment variables as needed.
+5. Deploy.
+
+Recommended production variable:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-vercel-domain.vercel.app
+```
+
+## Quality Checks
+
+Before deployment:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Accessibility and Performance
+
+- Server Components are used by default.
+- The Three.js scene is a Client Component and is dynamically loaded with SSR disabled.
+- The 3D hero has a CSS fallback, reduced-motion handling, low-power/mobile fallback, capped DPR, and no external models or textures.
+- Navigation includes a skip link, keyboard focus states, mobile drawer, scroll progress, section tracking, and command menu.
+- The site includes sitemap, robots, manifest, Open Graph image, Twitter image, and JSON-LD schema.
